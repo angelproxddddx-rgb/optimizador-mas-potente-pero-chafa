@@ -33,14 +33,10 @@ class $modify(PerfPlayLayer, PlayLayer) {
     void postUpdate(float dt) {
         PlayLayer::postUpdate(dt);
 
-        if (Mod::get()->getSettingValue<bool>("disable-particles")) {
-            if (m_particleDictionary) {
-                for (auto [key, arr] : CCDictionaryExt<std::string, CCArray*>(m_particleDictionary)) {
-                    if (arr) {
-                        for (auto* node : CCArrayExt<CCNode*>(arr)) {
-                            if (node) node->setVisible(false);
-                        }
-                    }
+        if (Mod::get()->getSettingValue<bool>("disable-particles") && m_objectLayer) {
+            for (auto* child : CCArrayExt<CCNode*>(m_objectLayer->getChildren())) {
+                if (typeinfo_cast<CCParticleSystemQuad*>(child)) {
+                    child->setVisible(false);
                 }
             }
         }
@@ -53,12 +49,9 @@ class $modify(PerfBaseLayer, GJBaseGameLayer) {
         GJBaseGameLayer::shakeCamera(duration, strength, interval);
     }
 
-    void toggleGlitchEffects(bool toggle) {
-        if (Mod::get()->getSettingValue<bool>("disable-pulse")) {
-            GJBaseGameLayer::toggleGlitchEffects(false);
-            return;
-        }
-        GJBaseGameLayer::toggleGlitchEffects(toggle);
+    void updateColorEffects(float dt) {
+        if (Mod::get()->getSettingValue<bool>("disable-pulse")) return;
+        GJBaseGameLayer::updateColorEffects(dt);
     }
 };
 
@@ -80,4 +73,3 @@ class $modify(PerfPlayerObject, PlayerObject) {
         PlayerObject::playDeathEffect();
     }
 };
-
