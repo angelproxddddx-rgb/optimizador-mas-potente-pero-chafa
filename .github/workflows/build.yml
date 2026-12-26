@@ -1,4 +1,4 @@
-.github/workflows/build.ymlname: Build Geode Mod
+name: Build Geode Mod
 
 on:
   push:
@@ -10,4 +10,4 @@ jobs:
     name: Build Mod
     uses: geode-sdk/build-geode-mod/.github/workflows/build.yml@v3
     with:
-      platforms: ["win"]
+      platforms: win
