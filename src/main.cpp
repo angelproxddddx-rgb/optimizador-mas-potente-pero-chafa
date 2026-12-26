@@ -1,14 +1,13 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/PlayLayer.hpp>
-#include <Geode/modify/GameObject.hpp>
 #include <Geode/modify/GJBaseGameLayer.hpp>
 #include <Geode/modify/PlayerObject.hpp>
 
 using namespace geode::prelude;
 
 class $modify(PerfPlayLayer, PlayLayer) {
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) {
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
+        if (!PlayLayer::init(level, dontCreateObjects)) {
             return false;
         }
 
@@ -31,33 +30,49 @@ class $modify(PerfPlayLayer, PlayLayer) {
         return true;
     }
 
-    void updateShake(float dt) {
-        if (Mod::get()->getSettingValue<bool>("disable-shake")) return;
-        PlayLayer::updateShake(dt);
+    void postUpdate(float dt) {
+        PlayLayer::postUpdate(dt);
+
+        if (Mod::get()->getSettingValue<bool>("disable-particles")) {
+            if (m_particleDictionary) {
+                for (auto [key, arr] : CCDictionaryExt<std::string, CCArray*>(m_particleDictionary)) {
+                    if (arr) {
+                        for (auto* node : CCArrayExt<CCNode*>(arr)) {
+                            if (node) node->setVisible(false);
+                        }
+                    }
+                }
+            }
+        }
     }
 };
 
 class $modify(PerfBaseLayer, GJBaseGameLayer) {
-    CCParticleSystemQuad* spawnParticle(const char* plist, int zOrder, tCCPositionType posType, CCPoint pos) {
-        if (Mod::get()->getSettingValue<bool>("disable-particles")) return nullptr;
-        return GJBaseGameLayer::spawnParticle(plist, zOrder, posType, pos);
+    void shakeCamera(float duration, float strength, float interval) {
+        if (Mod::get()->getSettingValue<bool>("disable-shake")) return;
+        GJBaseGameLayer::shakeCamera(duration, strength, interval);
     }
 
-    void updatePulse(float dt) {
-        if (Mod::get()->getSettingValue<bool>("disable-pulse")) return;
-        GJBaseGameLayer::updatePulse(dt);
+    void toggleGlitchEffects(bool toggle) {
+        if (Mod::get()->getSettingValue<bool>("disable-pulse")) {
+            GJBaseGameLayer::toggleGlitchEffects(false);
+            return;
+        }
+        GJBaseGameLayer::toggleGlitchEffects(toggle);
     }
 };
 
 class $modify(PerfPlayerObject, PlayerObject) {
-    void activateStreak() {
-        if (Mod::get()->getSettingValue<bool>("disable-trail")) return;
-        PlayerObject::activateStreak();
-    }
+    void update(float dt) {
+        PlayerObject::update(dt);
+        auto mod = Mod::get();
 
-    void toggleGhostEffect(GhostType type) {
-        if (Mod::get()->getSettingValue<bool>("disable-ghost")) return;
-        PlayerObject::toggleGhostEffect(type);
+        if (mod->getSettingValue<bool>("disable-trail") && m_regularTrail) {
+            m_regularTrail->setVisible(false);
+        }
+        if (mod->getSettingValue<bool>("disable-ghost")) {
+            this->toggleGhostEffect(GhostType::Disabled);
+        }
     }
 
     void playDeathEffect() {
@@ -66,9 +81,3 @@ class $modify(PerfPlayerObject, PlayerObject) {
     }
 };
 
-class $modify(PerfGameObject, GameObject) {
-    void addGlow(gd::string frameName) {
-        if (Mod::get()->getSettingValue<bool>("disable-glow")) return;
-        GameObject::addGlow(frameName);
-    }
-};
