@@ -1,6 +1,7 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/modify/GJBaseGameLayer.hpp>
+#include <Geode/modify/GJEffectManager.hpp>
 #include <Geode/modify/PlayerObject.hpp>
 
 using namespace geode::prelude;
@@ -48,10 +49,12 @@ class $modify(PerfBaseLayer, GJBaseGameLayer) {
         if (Mod::get()->getSettingValue<bool>("disable-shake")) return;
         GJBaseGameLayer::shakeCamera(duration, strength, interval);
     }
+};
 
-    void updateColorEffects(float dt) {
+class $modify(PerfEffectManager, GJEffectManager) {
+    void updatePulseEffects(float dt) {
         if (Mod::get()->getSettingValue<bool>("disable-pulse")) return;
-        GJBaseGameLayer::updateColorEffects(dt);
+        GJEffectManager::updatePulseEffects(dt);
     }
 };
 
