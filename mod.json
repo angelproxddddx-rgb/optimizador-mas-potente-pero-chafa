@@ -1,0 +1,69 @@
+{
+  "geode": "4.0.0",
+  "gd": {
+    "win": "*",
+    "android": "*"
+  },
+  "id": "usuario.megaperformance",
+  "name": "Mega Performance Suite",
+  "version": "v1.0.0",
+  "developer": "TuUsuarioGitHub",
+  "description": "Optimizaciones en tiempo real sin limpieza agresiva de RAM",
+  "settings": {
+    "disable-particles": {
+      "type": "bool",
+      "name": "Desactivar Particulas",
+      "default": true
+    },
+    "disable-glow": {
+      "type": "bool",
+      "name": "Forzar Sin Glow",
+      "default": true
+    },
+    "hide-bg": {
+      "type": "bool",
+      "name": "Ocultar Fondo (BG)",
+      "default": false
+    },
+    "hide-mg": {
+      "type": "bool",
+      "name": "Ocultar Middleground (MG)",
+      "default": false
+    },
+    "hide-ground": {
+      "type": "bool",
+      "name": "Ocultar Suelo (Ground)",
+      "default": false
+    },
+    "disable-trail": {
+      "type": "bool",
+      "name": "Ocultar Estela (Trail)",
+      "default": false
+    },
+    "disable-ghost": {
+      "type": "bool",
+      "name": "Desactivar Ghost Trail",
+      "default": true
+    },
+    "disable-death-effect": {
+      "type": "bool",
+      "name": "Sin Explosion de Muerte",
+      "default": true
+    },
+    "disable-pulse": {
+      "type": "bool",
+      "name": "Desactivar Pulse",
+      "default": false
+    },
+    "disable-shake": {
+      "type": "bool",
+      "name": "Desactivar Screen Shake",
+      "default": true
+    },
+    "hide-attempts": {
+      "type": "bool",
+      "name": "Ocultar Texto de Intentos",
+      "default": false
+    }
+  }
+}
