@@ -10,4 +10,4 @@ jobs:
     name: Build Mod
     uses: geode-sdk/build-geode-mod/.github/workflows/build.yml@v3
     with:
-      platforms: ["win", "android64"]
+      platforms: ["windows"]
